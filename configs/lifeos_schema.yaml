@@ -1,0 +1,126 @@
+# LifeOS 字段树定义（单一数据源）
+#
+# 同时驱动：Agent 的 list_fields / 工具层 path 校验 / 前端体系树渲染。
+# 加新模块或字段：改这里即可，Agent 与工具代码零改动。
+#
+# type:
+#   single = 单值字段，会随时间变更、只保留最新 → update_field 覆盖
+#   list   = 列表字段，持续积累、只增不删原有  → append_to_field 追加
+
+sections:
+  - id: 基座
+    name: 底层基座
+    desc: 系统的"宪法"，轻易不改
+    fields:
+      - path: 基座.使命愿景.长期愿景
+        label: 长期愿景（10年后我想成为什么样的人）
+        type: single
+      - path: 基座.使命愿景.核心追求
+        label: 核心追求（这辈子最在意的3件事）
+        type: list
+      - path: 基座.价值观.坚守原则
+        label: 坚守原则（无论如何都不妥协的）
+        type: list
+      - path: 基座.价值观.绝对禁区
+        label: 绝对禁区（永远不做的事）
+        type: list
+      - path: 基座.角色定位.当前主角色
+        label: 当前主角色（精力最优先投入的）
+        type: single
+
+  - id: 健康
+    name: 健康模块
+    fields:
+      - path: 健康.作息规则
+        label: 作息规则（几点睡/几点起）
+        type: single
+      - path: 健康.饮食规范
+        label: 饮食规范（忌口/节制/摄入目标）
+        type: single
+      - path: 健康.运动计划
+        label: 运动计划（频率/项目/时长）
+        type: single
+      - path: 健康.身心管理
+        label: 身心管理（情绪调节/放空方式）
+        type: single
+      - path: 健康.健康红线
+        label: 健康红线（哪些信号出现必须立刻处理）
+        type: list
+
+  - id: 成长
+    name: 成长能力模块
+    fields:
+      - path: 成长.年度技能目标
+        label: 年度核心技能目标
+        type: single
+      - path: 成长.学习输入方式
+        label: 学习输入方式（书/课/实践/人）
+        type: single
+      - path: 成长.当前能力短板
+        label: 当前能力短板
+        type: list
+
+  - id: 财富
+    name: 财富资产模块
+    fields:
+      - path: 财富.收入规划
+        label: 收入规划（目标收入/来源结构）
+        type: single
+      - path: 财富.消费规则
+        label: 消费规则（哪些可以花/哪些不花）
+        type: single
+      - path: 财富.储蓄目标
+        label: 储蓄目标（比例/金额/时间节点）
+        type: single
+
+  - id: 人际
+    name: 人际情感模块
+    fields:
+      - path: 人际.亲密关系
+        label: 亲密关系（伴侣/家人维护方式）
+        type: single
+      - path: 人际.社交原则
+        label: 社交原则（主动/被动/筛选标准）
+        type: single
+      - path: 人际.关系红线
+        label: 关系红线（绝不容忍的相处方式）
+        type: list
+
+  - id: 秩序
+    name: 生活秩序模块
+    fields:
+      - path: 秩序.每日例程
+        label: 每日固定例程（早晨/晚间 routine）
+        type: single
+      - path: 秩序.拖延应对策略
+        label: 拖延应对策略
+        type: list
+      - path: 秩序.精力分配原则
+        label: 精力分配原则（高效/低效时段）
+        type: single
+
+  - id: 运转规则
+    name: 运转规则
+    fields:
+      - path: 运转规则.优先级法则
+        label: 优先级法则（任务冲突时的顺序）
+        type: single
+      - path: 运转规则.决策规则
+        label: 决策规则（重要决定的判断框架）
+        type: single
+      - path: 运转规则.奖励机制
+        label: 奖励机制（达成目标如何奖励）
+        type: single
+
+  - id: 风险应急
+    name: 风险应急
+    fields:
+      - path: 风险应急.突发事件预案
+        label: 突发事件预案（工作/健康/财务/关系）
+        type: list
+      - path: 风险应急.低谷期自救清单
+        label: 低谷期自救清单（状态差时做这几件事）
+        type: list
+      - path: 风险应急.系统重启机制
+        label: 系统重启机制（中断超过X天如何重启）
+        type: single

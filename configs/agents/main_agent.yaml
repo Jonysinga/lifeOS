@@ -1,0 +1,12 @@
+name: lifeos_agent
+description: LifeOS 辅助 Agent。用户主动构建自己的人生体系，Agent 辅助整理并精准落笔到指定字段。
+# 经 LiteLLM 接入，默认 Claude；可切换模型
+model: claude-sonnet-4-6
+autonomy_level: CONFIRM_BEFORE   # 写操作前确认（尤其共创结论）
+# 单 Agent，无 Sub-Agent / dispatch
+tools:
+  - read_field
+  - update_field
+  - append_to_field
+  - clear_field
+  - list_fields

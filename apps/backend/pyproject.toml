@@ -1,0 +1,30 @@
+[project]
+name = "lifeos-backend"
+version = "0.1.0"
+description = "LifeOS FastAPI and Agent backend"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic",
+  "pydantic-settings",
+  "litellm",
+  "pyyaml",
+  "sqlalchemy",
+  "asyncmy",
+  "httpx",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "pytest-asyncio",
+  "ruff",
+]
+# 语义检索后置可选，MVP 不安装
+vector = [
+  "pymilvus",
+]
+
+[tool.ruff]
+line-length = 100
